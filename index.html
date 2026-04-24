@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brilliant AI Peer Touch and Feel</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #00113d;
+      --muted: #667085;
+      --line: #d6ddeb;
+      --blue: #0f5bd8;
+      --blue-soft: #eaf2ff;
+      --shadow: 0 10px 28px rgba(0, 17, 61, 0.06);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--ink); }
+    a { color: var(--blue); }
+    .shell { max-width: 1360px; margin: 0 auto; padding: 28px; }
+    .hero, .card, .peer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .hero { padding: 28px; margin-bottom: 18px; background: linear-gradient(180deg, #fff 0%, #eef4ff 100%); }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; }
+    h1 { margin: 0 0 14px; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px; font-size: 23px; }
+    h3 { margin: 0 0 10px; font-size: 18px; }
+    p, li { font-size: 15px; line-height: 1.55; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip, .tag { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12px; background: #fff; }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; margin-bottom: 16px; }
+    .card { padding: 20px; }
+    .peer { padding: 22px; margin-bottom: 18px; }
+    .peer-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: start; margin-bottom: 14px; }
+    .touch-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-top: 14px; }
+    .shot { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+    .shot img { width: 100%; display: block; object-fit: cover; max-height: 440px; }
+    .shot .caption { padding: 10px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .actions, .notes { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: #fbfcff; }
+    .actions a { display: block; margin-bottom: 10px; font-weight: 700; text-decoration: none; }
+    .actions a:last-child { margin-bottom: 0; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 8px; }
+    .subgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .mini { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 7px; }
+    .divider { height: 1px; background: var(--line); margin: 18px 0; }
+    @media (max-width: 980px) {
+      .shell { padding: 16px; }
+      h1 { font-size: 32px; }
+      .grid-2, .peer-head, .touch-grid, .subgrid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="eyebrow">Touch And Feel Brief | April 24, 2026</div>
+      <h1>AI math tutoring peers you can actually click into</h1>
+      <p>This version is built for product diligence, not just market mapping. Each peer section includes an official product visual from the company site, the best direct link to test or sign into the product, and the best page for seeing how it works. The goal is to reduce the distance between “interesting company” and “what does this actually feel like?”</p>
+      <div class="chips">
+        <span class="chip">Primary AI-native peers: Goblins, Thinkverse, Third Space, StarSpark, Tegore, MathGPT.ai</span>
+        <span class="chip">Use case: test moat claims and district readiness</span>
+        <span class="chip">All links verified from official company properties as of April 24, 2026</span>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>How To Use This</h2>
+        <ol>
+          <li>Open the live product link first. That tells you whether there is a real self-serve experience or just a sales motion.</li>
+          <li>Then open the “best view” link. That is usually the cleanest product explainer, tutorial, or demo page on the official site.</li>
+          <li>Use the screenshot as a sanity check: what kind of interaction model are they really building, and for whom?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Best Overall Diligence Order</h2>
+        <ol>
+          <li>Goblins for multimodal student interaction.</li>
+          <li>Thinkverse for district-facing AI tutor + teacher workflow.</li>
+          <li>Third Space Learning for pedagogy, voice tutoring, and school deployment.</li>
+          <li>StarSpark for newer school and home AI experience design.</li>
+          <li>Tegore for very early founder logic and what a browser-first tutor feels like.</li>
+          <li>MathGPT.ai for guardrails, instructor control, and responsible AI architecture.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="peer">
+      <div class="peer-head">
+        <div>
+          <div class="eyebrow">Peer 1</div>
+          <h2>Goblins</h2>
+          <p>Best small-company comp for <strong>draw / speak / type</strong> math interaction and in-the-moment teacher-facing insight. Public site language is unusually concrete about authentic student process, live replays, and intervention recommendations.</p>
+          <div class="chips">
+            <span class="tag">Best for testing: math-input moat</span>
+            <span class="tag">District relevance: high</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="label">What To Look For</div>
+          <ul>
+            <li>How natural does the math-input model feel?</li>
+            <li>Is the real wedge the student tutor, or the teacher intervention workflow?</li>
+            <li>Does it feel built for classrooms first, not just consumers?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="touch-grid">
+        <div class="shot">
+          <img src="https://goblinsapp.com/assets/see-thinking-laptop-sm.webp" alt="Goblins teacher dashboard screenshot" />
+          <div class="caption">Official Goblins classroom view showing live student work, recommended follow-up practice, and teacher-facing intervention prompts.</div>
+        </div>
+        <div class="actions">
+          <div class="label">Touch It</div>
+          <a href="https://app.goblinsapp.com/">Live product: try free forever</a>
+          <a href="https://goblinsapp.com/">Best overview page</a>
+          <a href="https://goblinsapp.com/pricing">Pricing and packaging</a>
+          <div class="divider"></div>
+          <div class="label">Why it matters</div>
+          <p>Goblins is a strong test of whether Brilliant’s moat is really in math interaction and feedback quality, or whether those capabilities are becoming table stakes for new AI-native classroom products.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="peer">
+      <div class="peer-head">
+        <div>
+          <div class="eyebrow">Peer 2</div>
+          <h2>Thinkverse</h2>
+          <p>Best small-company comp for <strong>district-native AI math tutoring</strong>. Public materials are heavy on school deployment, curriculum alignment, assessment mapping, and teacher dashboards rather than consumer storytelling.</p>
+          <div class="chips">
+            <span class="tag">Best for testing: district readiness</span>
+            <span class="tag">District relevance: very high</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="label">What To Look For</div>
+          <ul>
+            <li>Does the student interaction feel strong, or is the real value in orchestration and reporting?</li>
+            <li>How much of the product is built around district data and curriculum fit?</li>
+            <li>Would a district buyer understand this faster than Brilliant’s current pitch?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="touch-grid">
+        <div class="shot">
+          <img src="https://www.thinkverse.co/_next/image?dpl=dpl_4AAQz77es6poxMVCLa4QVtjm4LKZ&q=75&url=%2Fassets%2Ffor-schools%2F02-dd571053.png&w=3840" alt="Thinkverse student whiteboard screenshot" />
+          <div class="caption">Official Thinkverse whiteboard tutoring image from the school-facing site. The product visibly centers stepwise solving and guided support rather than answer generation.</div>
+        </div>
+        <div class="actions">
+          <div class="label">Touch It</div>
+          <a href="https://app.thinkverse.co/">Live product / sign-in</a>
+          <a href="https://www.thinkverse.co/how-it-works">Best product walkthrough</a>
+          <a href="https://www.thinkverse.co/tutorials">Teacher tutorial library</a>
+          <a href="https://www.thinkverse.co/tutorials-students">Student tutorial page</a>
+          <div class="divider"></div>
+          <div class="label">Why it matters</div>
+          <p>If Brilliant wants to move into districts, Thinkverse is one of the clearest examples of how AI tutoring gets packaged as a school buying category rather than a consumer app.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="peer">
+      <div class="peer-head">
+        <div>
+          <div class="eyebrow">Peer 3</div>
+          <h2>Third Space Learning / Skye</h2>
+          <p>Best benchmark for <strong>voice tutoring, teacher-authored pedagogy, and school deployment</strong>. Their public site is unusually explicit that Skye does not just chat, but speaks, listens, and runs through scaffolded lessons built by teachers.</p>
+          <div class="chips">
+            <span class="tag">Best for testing: pedagogy + implementation</span>
+            <span class="tag">District relevance: very high</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="label">What To Look For</div>
+          <ul>
+            <li>How much does voice change the tutoring experience versus text chat?</li>
+            <li>How structured is the lesson model?</li>
+            <li>Does this feel like a district intervention tool more than an app?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="touch-grid">
+        <div class="shot">
+          <img src="https://thirdspacelearning.com/wp-content/uploads/2025/06/The-AI-math-tutor-that-gets-students-reasoning-out-loud.png" alt="Third Space Learning Skye screenshot" />
+          <div class="caption">Official Skye visual from Third Space Learning’s AI tutor page, combining student session imagery with lesson cards and conversational voice prompts.</div>
+        </div>
+        <div class="actions">
+          <div class="label">Touch It</div>
+          <a href="https://thirdspacelearning.com/us/math-tutoring/ai-math-tutor/">Best AI tutor overview</a>
+          <a href="https://thirdspacelearning.com/us/how-it-works/">How it works</a>
+          <a href="https://thirdspacelearning.com/us/math-tutoring/ai-math-tutor/#">Product page with “Try for free” CTA</a>
+          <a href="https://help.thirdspacelearning.com/en/articles/12268105-us-can-i-watch-skye-teach-a-real-math-tutoring-session">Watch a real session FAQ page</a>
+          <div class="divider"></div>
+          <div class="label">Why it matters</div>
+          <p>This is one of the best reality checks for whether Brilliant’s AI vision is closer to a self-serve engine or a school-grade tutoring system with pedagogy, voice, scheduling, and intervention logic.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="peer">
+      <div class="peer-head">
+        <div>
+          <div class="eyebrow">Peer 4</div>
+          <h2>StarSpark</h2>
+          <p>Useful newer benchmark for an AI teacher positioned across both home and school use. The site emphasizes homework help, study tools, image upload, speaking, drawing, and a more student-friendly consumer feel than Thinkverse or Third Space.</p>
+          <div class="chips">
+            <span class="tag">Best for testing: blended consumer + school UX</span>
+            <span class="tag">District relevance: medium-high</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="label">What To Look For</div>
+          <ul>
+            <li>Does the experience feel more like a homework companion or a school platform?</li>
+            <li>How polished is the multimodal workflow?</li>
+            <li>How believable are the accuracy and alignment claims?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="touch-grid">
+        <div class="shot">
+          <img src="https://www.starspark.ai/hs-fs/hubfs/3-Feb-23-2026-03-18-57-9182-PM.png?height=1200&amp;name=3-Feb-23-2026-03-18-57-9182-PM.png&amp;width=1200" alt="StarSpark AI tutor screenshot" />
+          <div class="caption">Official StarSpark tutoring screen showing chat, voice, and a problem-solving whiteboard in one interface.</div>
+        </div>
+        <div class="actions">
+          <div class="label">Touch It</div>
+          <a href="https://app.starspark.ai/">Live product / sign up</a>
+          <a href="https://www.starspark.ai/">Best homepage walkthrough</a>
+          <a href="https://www.starspark.ai/educators?hsLang=en">Educator-facing page</a>
+          <div class="divider"></div>
+          <div class="label">Why it matters</div>
+          <p>StarSpark is a helpful benchmark for the kind of visually modern, AI-first math experience that can blur the lines between study tool, tutor, and school support layer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="peer">
+      <div class="peer-head">
+        <div>
+          <div class="eyebrow">Peer 5</div>
+          <h2>Tegore / Noor</h2>
+          <p>Very early, but still worth clicking into. Tegore’s public site is intentionally spare, with a browser-first product invitation, voice hints, and teacher-facing pilot language around Algebra I and II learners.</p>
+          <div class="chips">
+            <span class="tag">Best for testing: founder view of unsolved problems</span>
+            <span class="tag">District relevance: medium</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="label">What To Look For</div>
+          <ul>
+            <li>How much is real product versus early-stage storytelling?</li>
+            <li>Does the browser experience feel distinctive?</li>
+            <li>What do their privacy and school-use policies suggest about where they want to go?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="touch-grid">
+        <div class="shot">
+          <div style="padding:28px; min-height:320px; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(180deg,#fafcff 0%,#eef4ff 100%);">
+            <div class="eyebrow">Public Visual Limitation</div>
+            <h3 style="margin-bottom:10px;">Tegore does not currently expose a strong public product screenshot.</h3>
+            <p style="margin:0;">Their site is intentionally sparse and pushes the user toward the live browser experience, teacher references, and an educator demo. For this one, the best diligence move is to click through rather than infer too much from marketing assets.</p>
+          </div>
+          <div class="caption">No clean public product screenshot surfaced on the official site during this pass, so this section leans on direct links instead of a weak visual stand-in.</div>
+        </div>
+        <div class="actions">
+          <div class="label">Touch It</div>
+          <a href="https://www.tegore.ai/">Main product page</a>
+          <a href="https://calendly.com/ende-tegore/30min">Educator demo booking</a>
+          <a href="https://www.tegore.ai/privacy">Privacy and school-use language</a>
+          <div class="divider"></div>
+          <div class="label">Why it matters</div>
+          <p>Tegore is less useful as a polished market benchmark and more useful as a conversation with sharp builders who are still close to the frontier of what feels unsolved in AI math tutoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="peer">
+      <div class="peer-head">
+        <div>
+          <div class="eyebrow">Peer 6</div>
+          <h2>MathGPT.ai</h2>
+          <p>Not K-12-first, but very relevant for testing <strong>responsible AI tutoring architecture</strong>, especially guardrails, Socratic behavior, instructor control, and course-context grounding.</p>
+          <div class="chips">
+            <span class="tag">Best for testing: guardrails + instructor control</span>
+            <span class="tag">District relevance: low-medium</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="label">What To Look For</div>
+          <ul>
+            <li>How does the tutor avoid being just a cheat engine?</li>
+            <li>How much configuration control does the instructor have?</li>
+            <li>What parts of their product feel replicable versus genuinely hard won?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="touch-grid">
+        <div class="shot">
+          <img src="https://media.mathgpt.ai/wp/2026/01/29044354/feature-ai-tutor-1.webp" alt="MathGPT.ai AI tutor visual" />
+          <div class="caption">Official MathGPT.ai tutor visual from the product pages. The company’s public materials focus heavily on structured AI tutoring inside an instructor-controlled course environment.</div>
+        </div>
+        <div class="actions">
+          <div class="label">Touch It</div>
+          <a href="https://app.mathgpt.ai/">Live product / sign up for free</a>
+          <a href="https://www.mathgpt.ai/product/demo">Best live demo page</a>
+          <a href="https://www.mathgpt.ai/product/ai-tutor">AI tutor feature page</a>
+          <a href="https://www.mathgpt.ai/support/">FAQ including free demo details</a>
+          <div class="divider"></div>
+          <div class="label">Why it matters</div>
+          <p>MathGPT.ai is a good benchmark for what a more mature, instructionally constrained tutoring stack looks like when the company is optimizing for trust and adoption rather than open-ended magic.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What This Says About Brilliant</h2>
+      <div class="subgrid">
+        <div class="mini">
+          <div class="label">If Brilliant wins</div>
+          <ul>
+            <li>Its math engine really is better at diagnosis, guidance, and intuitive interaction.</li>
+            <li>Its product feels materially more elegant than these peers when you actually use it.</li>
+            <li>It can layer school workflows without losing what makes the B2C product special.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <div class="label">If Brilliant is exposed</div>
+          <ul>
+            <li>Peers are already good enough on AI tutoring, and the hard work is now workflow, curriculum, and district trust.</li>
+            <li>The company looks enrichment-native while others look district-native.</li>
+            <li>Its moat is more brand and design than uniquely hard infrastructure.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <div class="label">Best next experiment</div>
+          <ul>
+            <li>Have your team spend 20 minutes in each live product.</li>
+            <li>Score each one on math input, pedagogy, feedback quality, teacher workflow, and district readiness.</li>
+            <li>Then compare that directly to Brilliant’s current product and roadmap claims.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Source Notes</h2>
+      <ul>
+        <li>Goblins official homepage and pricing page.</li>
+        <li>Thinkverse official for-schools page, how-it-works page, and tutorial library.</li>
+        <li>Third Space Learning official AI tutor page, how-it-works page, and help center article for watching a live session.</li>
+        <li>StarSpark official homepage and educator-facing page.</li>
+        <li>Tegore official homepage, educator demo link, and privacy page.</li>
+        <li>MathGPT.ai official homepage, demo page, AI tutor page, and FAQ.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
