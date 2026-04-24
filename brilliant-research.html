@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brilliant Competitive Landscape</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #000944;
+      --ink-2: #00264f;
+      --muted: #667085;
+      --line: #d8dde8;
+      --blue: #3d8dff;
+      --blue-soft: #d0edfa;
+      --win: #85df7b;
+      --warn: #f7cb59;
+      --loss: #f67576;
+      --shadow: 0 10px 28px rgba(0, 9, 68, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a { color: var(--ink-2); }
+
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 30px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .context {
+      margin-top: 14px;
+      font-size: 16px;
+      max-width: 920px;
+    }
+
+    .bottom-line {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip, .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .status.win { background: rgba(133, 223, 123, 0.22); border-color: rgba(133, 223, 123, 0.65); }
+    .status.warn { background: rgba(247, 203, 89, 0.22); border-color: rgba(247, 203, 89, 0.65); }
+    .status.loss { background: rgba(246, 117, 118, 0.18); border-color: rgba(246, 117, 118, 0.55); }
+    .status.neutral { background: #f4f6fb; }
+
+    .tabbar, .subtabbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 18px;
+    }
+
+    button.tab, button.subtab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button.tab.active, button.subtab.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .panel {
+      display: none;
+      gap: 18px;
+    }
+
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .matrix th, .matrix td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .matrix th {
+      background: #f6f8fc;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .matrix tr:last-child td { border-bottom: none; }
+
+    .support-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .list li { margin-bottom: 8px; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 10px 0 16px;
+    }
+
+    .detail {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      cursor: help;
+    }
+
+    .battlecard {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fcfdff;
+    }
+
+    .battlecard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .battlebox {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      min-height: 110px;
+    }
+
+    .battlebox ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .sources li { margin-bottom: 10px; }
+
+    @media (max-width: 980px) {
+      .bottom-line, .grid-2, .support-row, .detail-grid, .battlecard-grid {
+        grid-template-columns: 1fr;
+      }
+      .shell { padding: 16px; }
+      h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="eyebrow">Competitive Landscape | April 24, 2026</div>
+      <h1>Brilliant.org Market Map: who is actually comparable, and who is just adjacent</h1>
+      <div class="context">
+        This brief is designed for CEO-level market conversations. The key framing: Brilliant is best understood as a direct-to-consumer interactive math and STEM enrichment platform, not as a pure tutoring business. That means the most useful comparison set mixes direct product peers with a few adjacent operators that own the parent spending decision.
+      </div>
+      <div class="chips">
+        <span class="chip">Seller: Brilliant.org</span>
+        <span class="chip">Mode: 1-v-many</span>
+        <span class="chip">Scope: consumer math learning / enrichment / tutoring</span>
+        <span class="chip">Primary peers: AoPS, Cuemath, IXL</span>
+        <span class="chip">Watchlist: Prodigy, Mathnasium, Khan Academy</span>
+      </div>
+      <div class="bottom-line">
+        <div>
+          <div class="eyebrow">Bottom Line</div>
+          <div><strong>Best talk-to list:</strong> Art of Problem Solving / Beast Academy, Cuemath, Mathnasium, Prodigy, and IXL. Those five cover the most important market archetypes around Brilliant: problem-solving-first curriculum, live tutoring, premium math centers, high-engagement gamified math, and scaled adaptive mastery.</div>
+        </div>
+        <div>
+          <div class="eyebrow">What This Means</div>
+          <div>Brilliant appears differentiated in <strong>adult + teen self-serve interactive learning</strong>, but materially exposed where buyers want <strong>live human support</strong>, <strong>school alignment</strong>, or <strong>lower-cost/free practice</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabbar">
+      <button class="tab active" data-panel="overview">Overview</button>
+      <button class="tab" data-panel="competitors">Competitors</button>
+      <button class="tab" data-panel="guidance">Guidance</button>
+      <button class="tab" data-panel="sources">Sources</button>
+    </div>
+
+    <section id="overview" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Executive Summary</h2>
+          <p>Brilliant’s own materials consistently position it around <strong>interactive problem solving</strong>, <strong>personalized practice</strong>, and a broad audience that includes students, professionals, and lifelong learners. Its engineering/about pages lean hard into “learn by doing,” direct-to-consumer distribution, and a product ambition that now extends beyond legacy puzzle-based math toward broader algebra, arithmetic, geometry, probability, calculus, CS, and data coverage.</p>
+          <p>The closest commercial analog is <strong>AoPS / Beast Academy</strong> on pedagogy and problem-solving identity. The closest “tutoring-shaped” analog is <strong>Cuemath</strong>. The biggest scaled pressure in family math subscriptions comes from <strong>IXL</strong> and <strong>Prodigy</strong>. <strong>Mathnasium</strong> matters because it owns the premium math-support budget for families willing to pay for outcomes and human accountability.</p>
+        </div>
+        <div class="card">
+          <h2>Seller Read</h2>
+          <ul class="list">
+            <li>Verified: Brilliant says it serves <strong>10M+ learners</strong> and emphasizes interactive lessons, personalized pacing, and guided problem solving.</li>
+            <li>Verified: Brilliant says it sells <strong>directly to learners</strong> rather than relying on institutions to force usage.</li>
+            <li>Verified: Brilliant’s current hiring/about copy says the company focuses on <strong>adults learning quantitative skills</strong>, especially math, data, and CS/AI, while its help center still speaks to parents, teachers, and students.</li>
+            <li>Inference: the company is broadening from “clever puzzles for curious learners” into a more systematic learning product, especially in core math and foundational CS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quick Pressure Matrix</h2>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Brilliant</th>
+              <th>Status</th>
+              <th>Main Pressure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Interactive conceptual learning</td>
+              <td>Strong brand fit for learn-by-doing, visual intuition, and habit-forming self-study.</td>
+              <td><span class="status win">Lead</span></td>
+              <td>Most alternatives either look like worksheets, video libraries, or tutor marketplaces. AoPS is the main exception on depth, but it skews more elite and contest-oriented.</td>
+            </tr>
+            <tr>
+              <td>Problem-solving-first identity</td>
+              <td>Clear and credible.</td>
+              <td><span class="status warn">Pressure from AoPS</span></td>
+              <td>AoPS owns the “serious young problem solver” position more strongly, with Olympiad pedigree, accredited school offerings, books, classes, and community scale.</td>
+            </tr>
+            <tr>
+              <td>Live instruction and accountability</td>
+              <td>Mostly self-serve product.</td>
+              <td><span class="status loss">Pressure from Cuemath / Mathnasium</span></td>
+              <td>Families buying confidence, school performance, or consistency often want a human. Cuemath sells 1:1 live tutoring online; Mathnasium sells structured in-person and online support.</td>
+            </tr>
+            <tr>
+              <td>K-12 standards and school fit</td>
+              <td>Supplemental and enrichment-oriented.</td>
+              <td><span class="status loss">Pressure from IXL / Khan / Prodigy</span></td>
+              <td>Those players are more explicitly aligned to grade bands, standards, assignments, diagnostics, and teacher workflows.</td>
+            </tr>
+            <tr>
+              <td>Engagement for younger learners</td>
+              <td>High-quality interaction, but not game-world-led.</td>
+              <td><span class="status warn">Mixed</span></td>
+              <td>Prodigy and Beast Academy are built more explicitly for children. Prodigy wins on game loop; Beast wins on kid-friendly story and puzzle design with strong rigor.</td>
+            </tr>
+            <tr>
+              <td>Affordability and free entry</td>
+              <td>Premium subscription with free limits.</td>
+              <td><span class="status loss">Pressure from Khan / Prodigy / IXL</span></td>
+              <td>Khan is free, Prodigy has a strong free classroom-and-home wedge, and IXL is a relatively straightforward family subscription for school-aligned practice.</td>
+            </tr>
+            <tr>
+              <td>Older learner / adult market</td>
+              <td>Meaningful edge.</td>
+              <td><span class="status win">Lead</span></td>
+              <td>Most math-learning operators focus on K-12 families. Brilliant’s current company copy leans toward adults learning quantitative skills, which narrows the true comp set.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="support-row">
+          <div class="card" style="padding:16px;">
+            <h3>Competitor Wins</h3>
+            <ul class="list">
+              <li>AoPS: elite problem-solving prestige and deeper progression.</li>
+              <li>Cuemath / Mathnasium: human accountability and parent-visible outcomes.</li>
+              <li>IXL / Khan / Prodigy: school alignment, cheaper access, wider household familiarity.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:16px;">
+            <h3>Risks And Watchouts</h3>
+            <ul class="list">
+              <li>“Math tutoring” buyers may misread Brilliant if the value prop sounds too enrichment-led.</li>
+              <li>AI tutor narratives from Khan, Numerade, and others may reset parent expectations.</li>
+              <li>Younger-child spend is crowded by stronger kid-native experiences.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:16px;">
+            <h3>Secondary Watchlist</h3>
+            <ul class="list">
+              <li><strong>Prodigy:</strong> engagement-first math practice with large classroom footprint.</li>
+              <li><strong>Mathnasium:</strong> premium service benchmark with franchise scale.</li>
+              <li><strong>Khan Academy:</strong> free benchmark and AI-tutor reference point.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="competitors" class="panel">
+      <div class="subtabbar">
+        <button class="subtab active" data-subpanel="aops">AoPS / Beast Academy</button>
+        <button class="subtab" data-subpanel="cuemath">Cuemath</button>
+        <button class="subtab" data-subpanel="ixl">IXL</button>
+      </div>
+
+      <div id="aops" class="subpanel active">
+        <div class="card">
+          <h2>AoPS / Beast Academy</h2>
+          <div class="detail-grid">
+            <div class="detail">
+              <div class="label">Positioning <span class="tip" title="How the company describes itself and the wedge it uses.">i</span></div>
+              AoPS trains students to break new challenges into familiar parts. Beast Academy brings that same rigorous problem-solving approach to younger learners through an interactive platform, books, and live classes.
+            </div>
+            <div class="detail">
+              <div class="label">Verified Signals <span class="tip" title="Public facts that materially support the market read.">i</span></div>
+              Founder and CEO Richard Rusczyk is featured on the AoPS homepage. AoPS says Team USA won first place at the 2024 IMO and all six members were AoPS alumni. It also highlights an accredited school and a 1M-problem-solver community.
+            </div>
+            <div class="detail">
+              <div class="label">Where They Win <span class="tip" title="Why buyers choose them.">i</span></div>
+              Ambitious families want rigor, contest prep, clear progression, community, and prestige. This is the strongest direct competitor for “serious math identity.”
+            </div>
+            <div class="detail">
+              <div class="label">Where Brilliant Can Separate <span class="tip" title="Where Brilliant's story is stronger.">i</span></div>
+              Easier onboarding, broader audience beyond gifted K-12, stronger adult use case, cleaner product experience for casual-but-serious learners, and less intimidation.
+            </div>
+          </div>
+
+          <div class="battlecard">
+            <div class="label">Battlecard <span class="tip" title="How to talk about the competitor in live conversation.">i</span></div>
+            <div class="battlecard-grid">
+              <div class="battlebox">
+                <div class="label">Use When</div>
+                <ul>
+                  <li>The discussion is about enrichment rather than remediation.</li>
+                  <li>The CEO frames Brilliant as building mathematical intuition, not just school performance.</li>
+                </ul>
+              </div>
+              <div class="battlebox">
+                <div class="label">Discovery Questions</div>
+                <ul>
+                  <li>Are your best users contest-driven or curiosity-driven?</li>
+                  <li>How much do parents want progression, credentials, or peer status?</li>
+                </ul>
+              </div>
+              <div class="battlebox">
+                <div class="label">Why This Works</div>
+                AoPS is the best stress test for whether Brilliant is becoming a “real math pathway” company versus a premium interactive enrichment app.
+              </div>
+              <div class="battlebox">
+                <div class="label">Do Not Say</div>
+                Avoid dismissing AoPS as narrow or nerdy. That would understate how strong its brand is among the highest-intent math families.
+              </div>
+              <div class="battlebox">
+                <div class="label">Proof</div>
+                AoPS homepage, school handbook, and company about pages show courses for grades 5-12, accredited school status, founder-led brand, and 1M community scale.
+              </div>
+              <div class="battlebox">
+                <div class="label">Talk Track</div>
+                “AoPS is the highest-signal peer for problem-solving-first math. If Brilliant can win against AoPS on engagement and accessibility, that says a lot about ceiling.”
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cuemath" class="subpanel" style="display:none;">
+        <div class="card">
+          <h2>Cuemath</h2>
+          <div class="detail-grid">
+            <div class="detail">
+              <div class="label">Positioning <span class="tip" title="How the company describes itself and the wedge it uses.">i</span></div>
+              1:1 live online math tutoring for grades K-12, with a proprietary interactive platform and a reasoning-led teaching philosophy rather than rote memorization.
+            </div>
+            <div class="detail">
+              <div class="label">Verified Signals <span class="tip" title="Public facts that materially support the market read.">i</span></div>
+              Cuemath says it has 200K+ students across 80+ countries, “Top 1%” certified tutors, founder/CEO Manan Khurma still teaching, and pricing around $25/class with discounting on longer plans.
+            </div>
+            <div class="detail">
+              <div class="label">Where They Win <span class="tip" title="Why buyers choose them.">i</span></div>
+              Families paying for school outcomes, confidence, homework help, or acceleration with human support. Strong when parents want visible accountability.
+            </div>
+            <div class="detail">
+              <div class="label">Where Brilliant Can Separate <span class="tip" title="Where Brilliant's story is stronger.">i</span></div>
+              Lower operational complexity, better margins if engagement works, broader adult/teen appeal, and product-led usage without tutor supply constraints.
+            </div>
+          </div>
+
+          <div class="battlecard">
+            <div class="label">Battlecard <span class="tip" title="How to talk about the competitor in live conversation.">i</span></div>
+            <div class="battlecard-grid">
+              <div class="battlebox">
+                <div class="label">Use When</div>
+                <ul>
+                  <li>You want to understand how much families will pay for outcomes versus engagement.</li>
+                  <li>You need a clean read on the tutoring market from a modern operator, not a marketplace.</li>
+                </ul>
+              </div>
+              <div class="battlebox">
+                <div class="label">Discovery Questions</div>
+                <ul>
+                  <li>How much of retention comes from the tutor relationship versus the product?</li>
+                  <li>Where does live instruction break on economics or tutor quality control?</li>
+                </ul>
+              </div>
+              <div class="battlebox">
+                <div class="label">Why This Works</div>
+                Cuemath is the best lens on the tradeoff between “interactive software” and “premium math service with software.”
+              </div>
+              <div class="battlebox">
+                <div class="label">Do Not Say</div>
+                Do not frame Cuemath as “just tutoring.” Its own materials are intentionally trying to hybridize tutoring, curriculum, and gamified platform.
+              </div>
+              <div class="battlebox">
+                <div class="label">Proof</div>
+                Cuemath homepage, pricing page, and mission/about materials support the student count, 1:1 delivery model, founder-led posture, and per-class pricing structure.
+              </div>
+              <div class="battlebox">
+                <div class="label">Talk Track</div>
+                “If Brilliant ever wants to own more of the parent wallet, Cuemath is the strongest modern benchmark for how far software needs to bend toward service.” 
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ixl" class="subpanel" style="display:none;">
+        <div class="card">
+          <h2>IXL</h2>
+          <div class="detail-grid">
+            <div class="detail">
+              <div class="label">Positioning <span class="tip" title="How the company describes itself and the wedge it uses.">i</span></div>
+              Personalized learning across core school subjects with adaptive practice, diagnostics, analytics, and family / classroom / district packaging.
+            </div>
+            <div class="detail">
+              <div class="label">Verified Signals <span class="tip" title="Public facts that materially support the market read.">i</span></div>
+              IXL says it serves 1 in 4 students in the U.S., reaches 190 countries, and has 25+ years of edtech expertise. Its family pricing page says 18M+ students use IXL and shows low-friction monthly memberships. Leadership is founder-led by CEO Paul Mishkin.
+            </div>
+            <div class="detail">
+              <div class="label">Where They Win <span class="tip" title="Why buyers choose them.">i</span></div>
+              Parents and schools wanting standards alignment, breadth, repetition, diagnostics, and predictable improvement in school performance.
+            </div>
+            <div class="detail">
+              <div class="label">Where Brilliant Can Separate <span class="tip" title="Where Brilliant's story is stronger.">i</span></div>
+              Better experience for learners who want insight, not drill; stronger premium feel; more compelling narrative for adults and intrinsically motivated users.
+            </div>
+          </div>
+
+          <div class="battlecard">
+            <div class="label">Battlecard <span class="tip" title="How to talk about the competitor in live conversation.">i</span></div>
+            <div class="battlecard-grid">
+              <div class="battlebox">
+                <div class="label">Use When</div>
+                <ul>
+                  <li>You want a scale benchmark for family subscription math learning.</li>
+                  <li>You need to understand the “good enough + school aligned” ceiling.</li>
+                </ul>
+              </div>
+              <div class="battlebox">
+                <div class="label">Discovery Questions</div>
+                <ul>
+                  <li>How do they think about consumer versus school distribution?</li>
+                  <li>What keeps engagement high in families once novelty fades?</li>
+                </ul>
+              </div>
+              <div class="battlebox">
+                <div class="label">Why This Works</div>
+                IXL is not the closest product peer, but it may be the clearest benchmark for durable, scaled, math-subscription economics.
+              </div>
+              <div class="battlebox">
+                <div class="label">Do Not Say</div>
+                Avoid reducing IXL to “worksheets online.” Its value is precisely that it packages broad curriculum, analytics, and habit into something easy to buy.
+              </div>
+              <div class="battlebox">
+                <div class="label">Proof</div>
+                IXL company, people, membership, and pricing pages support the scale, leadership, subject breadth, and family product packaging.
+              </div>
+              <div class="battlebox">
+                <div class="label">Talk Track</div>
+                “IXL is the right company to talk to if the real question is not pedagogy purity, but how large the paid family math-practice market can get.” 
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guidance" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Recommended Talk-To List</h2>
+          <ol class="list">
+            <li><strong>Art of Problem Solving / Beast Academy</strong>: best direct peer on problem-solving identity, rigor, and premium family willingness to pay.</li>
+            <li><strong>Cuemath</strong>: best operator to test whether the market wants software, tutoring, or a hybrid of both.</li>
+            <li><strong>Mathnasium</strong>: strongest benchmark for premium math-support spend and parent demand for human accountability.</li>
+            <li><strong>Prodigy</strong>: best read on engagement loops, classroom-to-home distribution, and child-native math product design.</li>
+            <li><strong>IXL</strong>: best scaled subscription benchmark for broad family math practice and school-adjacent distribution.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Who To Target</h2>
+          <ul class="list">
+            <li>Founder / CEO for strategic market structure and category framing.</li>
+            <li>Head of Product or GM Consumer for retention, packaging, and engagement economics.</li>
+            <li>Head of Curriculum / Learning Design for pedagogy moat and content production model.</li>
+          </ul>
+          <p class="muted">If time is tight, I would start with Richard Rusczyk at AoPS, Manan Khurma at Cuemath, Tyler Sgro at Mathnasium, and one of Prodigy’s co-CEOs.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Best Questions To Ask In Market Calls</h2>
+        <ol class="list">
+          <li>What user problem are families really paying for: enrichment, school performance, confidence, or accountability?</li>
+          <li>What segment retains best: gifted kids, struggling students, homeschool families, or adults?</li>
+          <li>Where does self-serve learning break and live support become necessary?</li>
+          <li>How much of retention is product habit versus external structure from teachers, tutors, or parents?</li>
+          <li>What does AI change in your category: acquisition hook, support tool, or core product threat?</li>
+          <li>What is the most underestimated cost center in building a durable math-learning business?</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>Narrative Rules</h2>
+        <ul class="list">
+          <li>Do not anchor the category too narrowly around “math tutoring.” That pushes you toward service operators and misses Brilliant’s real wedge.</li>
+          <li>Do anchor on three buyer jobs: self-serve enrichment, school-aligned practice, and human-guided support.</li>
+          <li>Treat Khan Academy as a benchmark, not a perfect comp. It matters because it resets the customer’s free reference point.</li>
+          <li>Treat Numerade as an AI/homework-help adjacent, not a core comp, unless the discussion shifts toward older learners and AI tutoring.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sources" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Connector And Internal Findings</h2>
+          <ul class="list">
+            <li><strong>Docs lane:</strong> attempted via Google Drive search; no clearly relevant internal market memo surfaced from the query used.</li>
+            <li><strong>Chat lane:</strong> attempted via Slack search; only light, indirect references surfaced and they were not strong enough to drive core claims.</li>
+            <li><strong>CRM / call transcripts:</strong> unavailable in this run.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Unavailable Or Skipped Lanes</h2>
+          <ul class="list">
+            <li>No CRM-backed win/loss data was available.</li>
+            <li>No call-intelligence transcript lane was available.</li>
+            <li>No internal battlecards or portfolio notes with clear Brilliant relevance were found in the light docs sweep.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Public Validation Used</h2>
+        <ul class="list sources">
+          <li><strong>Brilliant official:</strong> homepage, help center, careers, and engineering/about pages for positioning, audience, and product scope.</li>
+          <li><strong>AoPS / Beast Academy official:</strong> homepage, about pages, online school handbook, and Beast Academy pages for pedagogy, live + self-paced structure, accreditation, leadership, and community scale.</li>
+          <li><strong>Cuemath official:</strong> homepage, pricing page, and about/mission pages for model, scale, founder leadership, and pricing structure.</li>
+          <li><strong>IXL official:</strong> company, leadership, membership, and family pricing pages for scale, leadership, subject breadth, and subscription packaging.</li>
+          <li><strong>Prodigy official:</strong> about page, newsroom, and membership page for game-based model, co-CEO leadership, scale, and pricing.</li>
+          <li><strong>Mathnasium official / company PR:</strong> homepage and January 27, 2026 press release for network scale, 2025 expansion, and leadership.</li>
+          <li><strong>Khan Academy official:</strong> leadership, districts, and pricing/help pages for nonprofit benchmark and AI tutor posture.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Raw Source Summary</h2>
+        <ul class="list sources">
+          <li>Brilliant official: <a href="https://brilliant.org/">Homepage</a>, <a href="https://brilliant.org/engineering/">About / engineering</a>, <a href="https://brilliant.org/careers/">Careers</a>, <a href="https://brilliant.org/help/pricing-and-plans/how-much-does-brilliant-premium-cost/">Pricing help</a>, <a href="https://brilliant.org/help/using-brilliant">Using Brilliant</a>.</li>
+          <li>AoPS official: <a href="https://artofproblemsolving.com/">Homepage</a>, <a href="https://artofproblemsolving.com/company/about">About AoPS</a>, <a href="https://artofproblemsolving.com/school">Online school</a>, <a href="https://artofproblemsolving.com/school/handbook/prospective/about">School handbook</a>, <a href="https://beastacademy.com/">Beast Academy</a>.</li>
+          <li>Cuemath official: <a href="https://www.cuemath.com/">Homepage</a>, <a href="https://www.cuemath.com/pricing/">Pricing</a>, <a href="https://www.cuemath.com/en-eu/about-us/">About / mission</a>.</li>
+          <li>IXL official: <a href="https://www.ixl.com/company">Company</a>, <a href="https://www.ixl.com/company/people">Leadership</a>, <a href="https://www.ixl.com/membership">Membership</a>, <a href="https://ie.ixl.com/membership/family/pricing">Family pricing</a>.</li>
+          <li>Prodigy official: <a href="https://www.prodigygame.com/main-en/about-prodigy/">About Prodigy</a>, <a href="https://www.prodigygame.com/main-en/prodigy-newsroom/introducing-prodigy-math-facts">Prodigy Math Facts launch</a>, <a href="https://www.prodigygame.com/Memberships/math/">Math memberships</a>, <a href="https://www.prodigygame.com/main-en/prodigy-newsroom/introducing-the-worlds-biggest-math-competition--the-prodigy-state-challenge">State Challenge</a>.</li>
+          <li>Mathnasium: <a href="https://www.mathnasium.com/">Homepage</a>, <a href="https://www.prnewswire.com/news-releases/mathnasium-kicks-off-2026-with-strong-expansion-momentum-top-franchise-rankings-and-a-sharpened-digital-experience-302670920.html">Jan. 27, 2026 release</a>, <a href="https://www.mathnasium.com/uk/maths-centres/tunbridgewells/news/visit-mathnasium-ceo-and-uk-managing-director-tunbridge-wells-centre">CEO visit note</a>.</li>
+          <li>Khan Academy: <a href="https://www.khanacademy.org/about/our-board">Leadership</a>, <a href="https://www.khanacademy.org/schools/pricing">District pricing</a>, <a href="https://blog.khanacademy.org/tutor-cost-tutoring-khanmigo-kl/">Khanmigo tutoring post</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    const subtabs = document.querySelectorAll('.subtab');
+    const subpanels = document.querySelectorAll('.subpanel');
+    subtabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        subtabs.forEach((t) => t.classList.remove('active'));
+        subpanels.forEach((p) => { p.classList.remove('active'); p.style.display = 'none'; });
+        tab.classList.add('active');
+        const panel = document.getElementById(tab.dataset.subpanel);
+        panel.classList.add('active');
+        panel.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
